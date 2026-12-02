@@ -5,318 +5,499 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>PORTAL UJIAN CBT SMAN 1 WONGSOREJO</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      /* Warna Standar Akademik & EdTech Modern */
-      --primary: #1e3a8a; /* Deep Navy Blue */
-      --primary-hover: #1e40af;
-      --accent: #2563eb; /* Royal Blue */
-      --accent-light: #eff6ff;
-      --adaptive: #0d9488; /* Teal Ramah Baca */
-      --adaptive-hover: #0f766e;
-      --text-main: #0f172a; /* Slate 900 */
-      --text-muted: #64748b; /* Slate 500 */
-      --card-bg: #ffffff;
-      --border-color: #e2e8f0;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
+      --bg-dark: #070D19;
+      --bg-surface: #10192B;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --blue: #3B82F6;
+      --teal: #14B8A6;
+      --amber: #F59E0B;
+      --danger: #F43F5E;
     }
-    
-    * { box-sizing: border-box; }
 
-    body { 
-      font-family: 'Inter', sans-serif; 
-      margin: 0; 
-      padding: 20px; 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #132342 0%, var(--bg-dark) 60%);
       color: var(--text-main);
-      /* Background gradien halus berstandar enterprise education */
-      background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
-      background-attachment: fixed;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
+      padding: 14px 14px 24px;
     }
 
-    .container { 
+    .app-wrap {
       width: 100%;
-      max-width: 640px; 
-      margin: auto; 
-      display: flex; 
-      flex-direction: column; 
-      justify-content: center; 
-    }
-
-    /* Panel Card Profesional */
-    .card { 
-      background: var(--card-bg); 
-      border-radius: 24px; 
-      padding: 40px 30px; 
-      border: 1px solid var(--border-color); 
-      margin-bottom: 15px; 
-      text-align: center; 
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    /* Garis aksen profesional di atas card */
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 6px;
-      background: linear-gradient(90deg, var(--primary), var(--accent), var(--adaptive));
-    }
-    
-    .logo { 
-      width: 280px; 
-      max-width: 100%; 
-      height: auto; 
-      margin-bottom: 20px; 
-      display: block; 
-      margin-left: auto; 
-      margin-right: auto;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.04));
-    }
-    
-    h1 { 
-      font-family: 'Poppins', sans-serif;
-      font-size: 24px; 
-      font-weight: 700; 
-      color: var(--primary); 
-      margin: 0 0 10px 0;
-      letter-spacing: -0.3px;
-    }
-
-    p { 
-      font-size: 14.5px; 
-      color: var(--text-muted); 
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-    
-    /* List Langkah-langkah / Panduan */
-    .steps { 
-      text-align: left; 
-      margin: 25px 0; 
+      max-width: 480px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .step-item { 
-      background: #f8fafc;
-      border-radius: 14px;
+    /* HEADER RINGKAS */
+    .hero-banner {
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.55), rgba(16, 25, 43, 0.92));
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 22px;
       padding: 16px;
-      display: flex; 
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-badge {
+      display: inline-flex;
       align-items: center;
-      border: 1px solid var(--border-color);
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #BAE6FD;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+
+    .logo {
+      width: 195px;
+      max-width: 75%;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-banner p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ALERT RINGKAS ANTI-CURANG */
+    .alert-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 0.76rem;
+      color: #FECDD3;
+      line-height: 1.35;
+    }
+
+    .alert-strip i {
+      color: var(--danger);
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    /* PILIHAN PORTAL UJIAN (2 KOLOM) */
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .section-label h2 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .section-label span {
+      font-size: 0.7rem;
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.15);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .exam-card {
+      text-decoration: none;
+      color: inherit;
+      border-radius: 20px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 142px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exam-card:active {
+      transform: scale(0.97);
+    }
+
+    .exam-reguler {
+      background: linear-gradient(155deg, rgba(59, 130, 246, 0.2), rgba(16, 25, 43, 0.96));
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+    }
+
+    .exam-adaptif {
+      background: linear-gradient(155deg, rgba(20, 184, 166, 0.2), rgba(16, 25, 43, 0.96));
+      border: 1px solid rgba(20, 184, 166, 0.38);
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.15);
+    }
+
+    .exam-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .exam-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #FFFFFF;
+    }
+
+    .icon-blue { background: linear-gradient(135deg, #60A5FA, #2563EB); }
+    .icon-teal { background: linear-gradient(135deg, #2DD4BF, #0D9488); }
+
+    .exam-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: #E2E8F0;
+    }
+
+    .exam-card h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+
+    .exam-card p {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .accent-bar {
+      width: 24px;
+      height: 3.5px;
+      border-radius: 99px;
+      margin-top: 10px;
+    }
+
+    .bar-blue { background: var(--blue); }
+    .bar-teal { background: var(--teal); }
+
+    /* PANEL TAB PANDUAN & ATURAN */
+    .info-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 13px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(7, 13, 25, 0.75);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .step-item:hover {
-      border-color: var(--accent);
-      background: var(--accent-light);
-      transform: translateY(-2px);
+    .tab-btn.active {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.45);
     }
 
-    .step-icon { 
-      background: var(--accent-light);
-      color: var(--accent); 
-      width: 42px; 
-      height: 42px;
-      min-width: 42px;
-      margin-right: 16px; 
-      font-size: 18px; 
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* LIST ALUR RINGKAS */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .step-ic {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+      justify-content: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
     }
-    
-    .step-item:nth-child(2) .step-icon { background: #e0e7ff; color: #4f46e5; }
-    .step-item:nth-child(3) .step-icon { background: #d1fae5; color: #059669; }
 
-    .step-text { font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
-    .step-text strong { color: var(--text-main); font-size: 14.5px; display: block; margin-bottom: 2px; font-weight: 600; }
+    .ic-1 { background: rgba(59, 130, 246, 0.18); color: #60A5FA; }
+    .ic-2 { background: rgba(168, 85, 247, 0.18); color: #C084FC; }
+    .ic-3 { background: rgba(34, 197, 94, 0.18); color: #4ADE80; }
 
-    /* Kotak Peringatan Standar Akademik */
-    .warning-box { 
-      background: var(--danger-bg); 
-      border: 1px solid var(--danger-border); 
-      padding: 20px; 
-      border-radius: 14px; 
-      text-align: left; 
-      margin-top: 25px; 
+    .step-info strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #F1F5F9;
+      margin-bottom: 1px;
     }
-    
-    .warning-box h4 { 
-      color: var(--danger); 
-      margin: 0 0 8px 0; 
-      display: flex; 
-      align-items: center; 
-      gap: 8px; 
-      font-size: 14.5px; 
-      font-weight: 700;
-      font-family: 'Poppins', sans-serif;
+
+    .step-info span {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
     }
-    
-    .warning-box ul, .warning-box ol {
-      margin: 0;
-      padding-left: 18px;
+
+    /* LIST SANKSI & TIPS */
+    .rule-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.76rem;
+      color: #CBD5E1;
       line-height: 1.5;
     }
 
-    /* Group Tombol Pilihan Portal Ujian */
-    .btn-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 32px;
+    .rule-box p {
+      font-weight: 600;
+      color: #F8FAFC;
+      margin-bottom: 6px;
     }
 
-    @media (max-width: 540px) {
-      .btn-group {
-        grid-template-columns: 1fr;
-      }
-    }
-    
-    .btn-start { 
+    .rule-box ul, .rule-box ol {
+      padding-left: 18px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      color: white; 
-      padding: 16px 14px; 
-      border-radius: 14px; 
-      text-decoration: none; 
-      font-weight: 700; 
-      font-size: 15px;
-      font-family: 'Poppins', sans-serif;
-      letter-spacing: 0.3px;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-      transition: all 0.3s ease;
-    }
-    
-    .btn-start:hover { 
-      transform: translateY(-2px); 
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-      background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+      gap: 5px;
     }
 
-    .btn-adaptive {
-      background: linear-gradient(135deg, var(--adaptive-hover) 0%, var(--adaptive) 100%);
-      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+    .text-danger {
+      color: #FDA4AF;
     }
 
-    .btn-adaptive:hover {
-      background: linear-gradient(135deg, #115e59 0%, var(--adaptive-hover) 100%);
-      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.42);
+    /* WATERMARK FOOTER */
+    .watermark {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748B;
+      padding-top: 4px;
     }
 
-    .btn-start:active {
-      transform: scale(0.98);
-    }
-
-    .btn-sub {
-      font-family: 'Inter', sans-serif;
-      font-size: 11.5px;
-      font-weight: 500;
-      opacity: 0.9;
-    }
-
-    /* Watermark Footer Modern */
-    .watermark-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      margin-top: 20px;
-      padding-bottom: 20px;
-      pointer-events: none;
-    }
-    
-    .watermark-text {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-    }
-    
-    .watermark-glow {
-      color: var(--primary); 
-      font-weight: 700;
+    .watermark strong {
+      color: #93C5FD;
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="card">
-    <img src="https://i.ibb.co.com/zTHpGJ3W/20260513-105333-0000.png" class="logo" alt="Logo SMANJO">
-    <h1>Portal Ujian SMAN 1 WONGSOREJO</h1>
-    <p>Selamat datang di portal ujian resmi SMAN 1 Wongsorejo. Silakan ikuti panduan tata tertib di bawah ini sebelum memulai ujian.</p>
+  <main class="app-wrap">
+    <!-- HEADER -->
+    <section class="hero-banner">
+      <div class="hero-badge">
+        <span></span> PORTAL CBT RESMI
+      </div>
+      <img src="https://i.ibb.co.com/zTHpGJ3W/20260513-105333-0000.png" class="logo" alt="Logo SMANJO">
+      <h1>Portal Ujian SMAN 1 Wongsorejo</h1>
+      <p>Pilih jalur ujian Anda di bawah ini dan patuhi tata tertib sebelum memulai.</p>
+    </section>
 
-    <div class="steps">
-      <div class="step-item">
-        <div class="step-icon"><i class="fas fa-id-card"></i></div>
-        <div class="step-text"><strong>Siapkan Kartu Ujian</strong>Pastikan Anda sudah memiliki Username, Token, dan jadwal ujian yang valid.</div>
-      </div>
-      <div class="step-item">
-        <div class="step-icon"><i class="fas fa-sign-in-alt"></i></div>
-        <div class="step-text"><strong>Login Sistem</strong>Pilih kode mata ujian sesuai jadwal dan masukkan data diri Anda dengan benar.</div>
-      </div>
-      <div class="step-item">
-        <div class="step-icon"><i class="fas fa-pencil-alt"></i></div>
-        <div class="step-text"><strong>Mulai Mengerjakan</strong>Baca setiap soal dengan teliti dan klik tombol kumpulkan jika telah selesai.</div>
+    <!-- ALERT KEAMANAN RINGKAS -->
+    <div class="alert-strip">
+      <i class="fas fa-shield-alt"></i>
+      <div>
+        <strong>Pengawas Otomatis Aktif:</strong> Keluar aplikasi/split screen dicatat. <strong>4x melanggar = Akun Diblokir Otomatis!</strong>
       </div>
     </div>
 
-    <div class="warning-box">
-      <h4><i class="fas fa-shield-alt"></i> KEAMANAN & SANKSI UJIAN</h4>
-      <p style="font-size: 13px; margin: 0 0 6px 0; font-weight: 600; color: #1e293b;">Sistem pengawas otomatis aktif. Pelanggaran berikut akan dicatat:</p>
-      <ul style="font-size: 13px; color: var(--danger); margin-bottom: 12px;">
-        <li>Keluar aplikasi, minimize, split screen, atau membuka aplikasi lain (WA, IG, Google): <b>Peringatan Pelanggaran</b></li>
-        <li>Akumulasi 4x Melanggar: <b>AKUN UJIAN DIBLOKIR OTOMATIS!</b></li>
-      </ul>
-      
-      <div style="border-top: 1px solid rgba(220, 38, 38, 0.15); padding-top: 12px; margin-top: 10px;">
-        <h4 style="font-size: 13.5px; color: #1e293b; margin-bottom: 6px;"><i class="fas fa-mobile-alt"></i> Tips Pengaturan Layar HP</h4>
-        <ol style="font-size: 12.5px; color: #475569; margin: 0;">
-          <li>Buka <b>Pengaturan > Tampilan (Display)</b>.</li>
-          <li>Pilih <b>Waktu Tunggu Layar (Screen Timeout)</b>.</li>
-          <li>Atur durasi minimal <b>10 Menit</b> agar layar tidak terkunci otomatis.</li>
-        </ol>
-      </div>
+    <!-- PILIHAN JALUR UJIAN -->
+    <div class="section-label">
+      <h2>Pilih Jalur Ujian</h2>
+      <span>2 Mode</span>
     </div>
 
-    <div class="btn-group">
-      <a href="https://sman1wongsorejo.github.io/ujian/" class="btn-start">
-        <span><i class="fas fa-laptop-code"></i> Mulai Ujian Reguler</span>
-        <span class="btn-sub">Portal Ujian Standar</span>
+    <section class="exam-grid">
+      <a href="https://sman1wongsorejo.github.io/ujian/" class="exam-card exam-reguler">
+        <div class="exam-top">
+          <div class="exam-icon icon-blue"><i class="fas fa-laptop-code"></i></div>
+          <div class="exam-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <h3>Ujian Reguler</h3>
+          <p>Portal Ujian Standar</p>
+          <div class="accent-bar bar-blue"></div>
+        </div>
       </a>
-      <a href="https://sman1wongsorejo.github.io/ujianadaptif/" class="btn-start btn-adaptive">
-        <span><i class="fas fa-universal-access"></i> Mulai Ujian Adaptif</span>
-        <span class="btn-sub">Mode Ramah Baca & Suara</span>
+
+      <a href="https://sman1wongsorejo.github.io/ujianadaptif/" class="exam-card exam-adaptif">
+        <div class="exam-top">
+          <div class="exam-icon icon-teal"><i class="fas fa-universal-access"></i></div>
+          <div class="exam-arrow"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div>
+          <h3>Ujian Adaptif</h3>
+          <p>Mode Ramah Baca &amp; Suara</p>
+          <div class="accent-bar bar-teal"></div>
+        </div>
       </a>
-    </div>
-  </div>
+    </section>
 
-  <div class="watermark-container">
-    <span class="watermark-text">© 2026 Very_Andika.</span>
-    <span class="watermark-text watermark-glow">All Rights Reserved</span>
-  </div>
-</div>
+    <!-- PANEL PANDUAN RINGKAS (TABS) -->
+    <section class="info-panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-target="alur">Alur Ujian</button>
+        <button class="tab-btn" data-target="sanksi">Sanksi</button>
+        <button class="tab-btn" data-target="tips">Tips HP</button>
+      </div>
 
+      <!-- TAB 1: ALUR UJIAN -->
+      <div class="tab-content active" id="tab-alur">
+        <div class="step-list">
+          <div class="step-row">
+            <div class="step-ic ic-1"><i class="fas fa-id-card"></i></div>
+            <div class="step-info">
+              <strong>1. Siapkan Kartu Ujian</strong>
+              <span>Pastikan memiliki Username, Token, dan jadwal ujian valid.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-ic ic-2"><i class="fas fa-sign-in-alt"></i></div>
+            <div class="step-info">
+              <strong>2. Login Sistem</strong>
+              <span>Pilih kode mata ujian sesuai jadwal dan isi data dengan benar.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-ic ic-3"><i class="fas fa-pencil-alt"></i></div>
+            <div class="step-info">
+              <strong>3. Mulai Mengerjakan</strong>
+              <span>Baca soal dengan teliti lalu klik kumpulkan jika telah selesai.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: KEAMANAN & SANKSI -->
+      <div class="tab-content" id="tab-sanksi">
+        <div class="rule-box">
+          <p><i class="fas fa-exclamation-triangle" style="color:#F43F5E;margin-right:5px;"></i> Keamanan &amp; Sanksi Ujian</p>
+          <ul class="text-danger">
+            <li>Keluar aplikasi, minimize, split screen, atau membuka aplikasi lain (WA, IG, Google): <b>Peringatan Pelanggaran</b>.</li>
+            <li>Akumulasi 4x Melanggar: <b>AKUN UJIAN DIBLOKIR OTOMATIS!</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 3: TIPS PENGATURAN LAYAR HP -->
+      <div class="tab-content" id="tab-tips">
+        <div class="rule-box">
+          <p><i class="fas fa-mobile-alt" style="color:#38BDF8;margin-right:5px;"></i> Tips Pengaturan Layar HP</p>
+          <ol>
+            <li>Buka <b>Pengaturan &gt; Tampilan (Display)</b>.</li>
+            <li>Pilih <b>Waktu Tunggu Layar (Screen Timeout)</b>.</li>
+            <li>Atur durasi minimal <b>10 Menit</b> agar layar tidak terkunci otomatis.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="watermark">
+      © 2026 Very_Andika. <strong>All Rights Reserved</strong>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.target).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
